@@ -1080,8 +1080,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     // ========== MAPPA ==========
     const map = L.map('map', {
-      zoomControl: false, attributionControl: false,
-      maxBounds: mapBounds, maxBoundsViscosity: 1.0,
+      zoomControl: false,
+      attributionControl: false,
+      zoomSnap: 0.1,
+      zoomDelta: 0.1,
+      maxBounds: mapBounds,
+      maxBoundsViscosity: 1.0,
       scrollWheelZoom: false,
       doubleClickZoom: false,
       touchZoom: false,
@@ -1089,7 +1093,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
       keyboard: false,
       dragging: false
     });
-    map.fitBounds(italiaBounds);
+
+    map.fitBounds(italiaBounds, {
+      animate: false,
+      padding: [10, 10]
+    });
 
     // ========== STATO ==========
     let geoRegioni, geoProvince, geoComuni, geoPunti;
@@ -1399,8 +1407,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       setTimeout(() => {
         map.stop();
         map.invalidateSize();
-        map.fitBounds(italiaBounds, { animate: false });
-        if (map.getZoom() < 6) map.setZoom(6);
+        map.fitBounds(italiaBounds, {
+          animate: true,
+          padding: [10, 10]
+        });
       }, 50);
       updateBreadcrumb();
       renderPannelloAggregato('Italia', progettiFiltrati());
@@ -1980,7 +1990,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     function ricalcolaMappa() {
       map.invalidateSize();
       if (pathStack.length === 0) {
-        map.fitBounds(italiaBounds);
+        map.fitBounds(italiaBounds, {
+          animate: false,
+          padding: [10, 10]
+        });
       } else {
         const ultimo = pathStack[pathStack.length - 1];
         if (ultimo && ultimo.feature) {
